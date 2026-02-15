@@ -1,0 +1,61 @@
+seed: 42
+
+data:
+  root: data
+  dataset: uci_har            # uci_har | wisdm_ar | pamap2
+  window_sec: 1.0
+  overlap: 0.5
+  target_hz: null
+  channels: auto
+
+protocol:
+  split: loso
+  calibration_frac: 0.1
+  fast_dev_run: true
+  fast_subjects: 3
+  fast_epochs: 2
+  fast_steps_per_epoch: 50
+
+model:
+  backbone: dwcnn             # dwcnn | tcn | tiny_transformer
+  embedding_dim: 64
+  width_mult: 1.0
+  use_se: true
+  temperature_scaling: true
+
+training:
+  batch_size: 128
+  epochs: 30
+  lr: 0.001
+  weight_decay: 0.0
+  label_smoothing: 0.0
+
+trust:
+  kd_weight: 0.5
+  s_weight: 0.5
+
+conformal:
+  enabled: true
+  target_coverage: 0.90
+  bootstrap_min: 64
+  hysteresis_margin: 0.01
+
+ood:
+  unseen_class: true
+  placement_shift: true
+  anomaly: true
+  placement_rotation_deg: 25
+  anomaly_dropout_p: 0.05
+  anomaly_saturation_p: 0.03
+  anomaly_noise_std: 0.05
+
+privacy:
+  enabled: true
+  sketch_dim: 32
+  noise_sigma: 0.02
+  attack_epochs: 3
+
+tflite:
+  export_dir: outputs/tflite
+  int8: true
+  representative_samples: 256
